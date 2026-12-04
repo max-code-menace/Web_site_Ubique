@@ -98,6 +98,28 @@
   var y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();
 
+  // Liens internes (#contact, #services…) : défilement géré ici pour qu'il fonctionne aussi
+  // dans les aperçus de fichiers (WhatsApp, Mail) où les ancres natives sont parfois bloquées
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (!a) return;
+    var id = a.getAttribute('href');
+    if (!id || id.length < 2 || id === '#mentions-legales') return;
+    var t = document.querySelector(id);
+    if (!t) return;
+    e.preventDefault();
+    document.documentElement.classList.remove('legal-view');
+    var head = document.querySelector('.site-header');
+    var offset = head ? head.offsetHeight : 0;
+    var y = id === '#top' ? 0 : t.getBoundingClientRect().top + window.pageYOffset - offset + 1;
+    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // laisse d'abord le menu mobile se refermer, puis défile
+    setTimeout(function () {
+      try { window.scrollTo({ top: y, behavior: calm ? 'auto' : 'smooth' }); }
+      catch (err) { window.scrollTo(0, y); }
+    }, 30);
+  });
+
   // Menu mobile
   var toggle = document.querySelector('.nav-toggle');
   var nav = document.getElementById('nav');

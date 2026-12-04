@@ -11,7 +11,7 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
 /* Aucun défilement ni glissement latéral (iPhone) */
-html,body{max-width:100%;overflow-x:hidden;overscroll-behavior-x:none}
+html{max-width:100%;overflow-x:hidden;overscroll-behavior-x:none}
 @supports (overflow:clip){html,body{overflow-x:clip}}
 body{touch-action:pan-y pinch-zoom}
 body{
