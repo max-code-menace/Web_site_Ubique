@@ -20,6 +20,10 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
+/* Aucun défilement ni glissement latéral (iPhone) */
+html,body{max-width:100%;overflow-x:hidden;overscroll-behavior-x:none}
+@supports (overflow:clip){html,body{overflow-x:clip}}
+body{touch-action:pan-y pinch-zoom}
 body{
   margin:0;font-family:"Jost",system-ui,-apple-system,"Segoe UI",sans-serif;
   font-weight:300;font-size:1.0625rem;line-height:1.7;color:var(--ink);background:var(--bg);
@@ -118,7 +122,7 @@ address a:hover{border-color:#fff}
 .consent{display:flex!important;gap:12px;align-items:flex-start;text-transform:none!important;letter-spacing:0!important;font-size:.9rem!important;line-height:1.5}
 .consent input{margin-top:4px;accent-color:#fff}
 .consent a{color:#fff}
-.hp{position:absolute;left:-9999px;opacity:0}
+.hp{position:absolute;width:1px;height:1px;margin:0;padding:0;opacity:0;overflow:hidden;clip-path:inset(50%);pointer-events:none}
 .form .btn{justify-self:start}
 .form-status{margin:0;font-size:.95rem;min-height:1.5em}
 .form-status.ok{color:#9fd8a8}
