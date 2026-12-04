@@ -1,4 +1,18 @@
 (function () {
+  // Apparition douce au défilement (désactivée si l'utilisateur réduit les animations)
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if ('IntersectionObserver' in window && !calm) {
+    document.documentElement.classList.add('js');
+    var targets = document.querySelectorAll(
+      '.section .wrap > .eyebrow, .section .wrap > h2, .split > *, .services li');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12 });
+    targets.forEach(function (t) { t.classList.add('reveal'); io.observe(t); });
+  }
+
   // Année du pied de page
   var y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();

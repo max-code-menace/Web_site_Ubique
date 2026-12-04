@@ -81,7 +81,6 @@ p{margin:0 0 1rem}
   display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line);
 }
 .services li{padding:2rem 1.75rem 2.25rem;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
-.services .num{display:block;font-size:.8rem;letter-spacing:.2em;color:var(--muted);margin-bottom:1.5rem}
 .services p{color:#555;margin:0;font-size:1rem}
 
 .prose p{color:#444}
@@ -148,3 +147,17 @@ address a:hover{border-color:#fff}
   .hero{min-height:70vh}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* Animations discrètes */
+.services h3{
+  display:inline-block;padding-bottom:4px;
+  background:linear-gradient(currentColor,currentColor) left bottom/0 1px no-repeat;
+  transition:background-size .35s ease;
+}
+.services li:hover h3,.services li:focus-within h3{background-size:100% 1px}
+.js .reveal{opacity:0;transform:translateY(12px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .js .reveal{opacity:1;transform:none}
+  .services h3{transition:none}
+}
