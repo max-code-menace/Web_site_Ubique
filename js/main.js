@@ -15,7 +15,6 @@
     lg.alt = '';
     lg.src = target.src;
     ov.appendChild(lg);
-    document.body.appendChild(ov);
 
     var r = target.getBoundingClientRect();
     var W = Math.min(460, window.innerWidth * 0.78);
@@ -31,6 +30,8 @@
     lg.style.transformOrigin = '0 0';
     lg.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(' + s + ')';
 
+    // Le logo est inséré déjà positionné : il n'y a donc aucun trajet initial visible
+    document.body.appendChild(ov);
     var t0 = Date.now();
     requestAnimationFrame(function () {
       requestAnimationFrame(function () { ov.classList.add('show'); });
