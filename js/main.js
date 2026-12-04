@@ -44,9 +44,9 @@
       setTimeout(function () {
         html.classList.remove('intro-hold');
         ov.remove();
-      }, 1350);
+      }, 900);
     }
-    function ready() { setTimeout(move, Math.max(0, 1700 - (Date.now() - t0))); }
+    function ready() { setTimeout(move, Math.max(0, 700 - (Date.now() - t0))); }
     if (document.readyState === 'complete') ready();
     else window.addEventListener('load', ready);
   }
