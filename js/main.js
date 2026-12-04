@@ -21,7 +21,9 @@
     var W = Math.min(460, window.innerWidth * 0.78);
     var s = W / r.width;
     var dx = (window.innerWidth - W) / 2 - r.left;
-    var dy = (window.innerHeight - r.height * s) / 2 - r.top;
+    // Centre vertical plafonné : si la page est affichée dans un cadre très haut (aperçu), le logo reste en haut
+    var cy = Math.min(window.innerHeight / 2, 360);
+    var dy = cy - (r.height * s) / 2 - r.top;
     lg.style.left = r.left + 'px';
     lg.style.top = r.top + 'px';
     lg.style.width = r.width + 'px';
