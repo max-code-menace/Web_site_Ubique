@@ -27,11 +27,14 @@ body{
 }
 img{max-width:100%;height:auto;display:block}
 a{color:inherit}
-h1,h2,h3{font-weight:300;line-height:1.15;margin:0}
-h1{font-size:clamp(2.2rem,5.5vw,4rem);letter-spacing:.01em}
+h1,h2,h3{font-weight:300;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(1.9rem,5.5vw,4rem);letter-spacing:.01em;max-width:15em}
 h2{font-size:clamp(1.7rem,3.4vw,2.5rem);margin-bottom:1.5rem}
 h3{font-size:1.25rem;font-weight:400;letter-spacing:.02em;margin-bottom:.5rem}
+p,li{text-wrap:pretty;overflow-wrap:break-word}
 p{margin:0 0 1rem}
+.nb{white-space:nowrap}
+.lead,.services p,.eyebrow,.hero p{text-wrap:balance}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
 .eyebrow{
   text-transform:uppercase;letter-spacing:.22em;font-size:.78rem;font-weight:400;
@@ -216,7 +219,7 @@ address a:hover{border-color:#fff}
 <main>
   <section class="hero">
     <p class="eyebrow">Entreprise générale de bâtiment</p>
-    <h1>Construire et rénover,<br>avec un seul interlocuteur.</h1>
+    <h1>Construire et rénover, avec un seul interlocuteur.</h1>
     <p class="lead">De la construction neuve à la rénovation, Ubique coordonne l’ensemble des corps de métier pour mener votre projet de A à Z.</p>
     <div class="hero-actions">
       <a class="btn" href="#contact">Demander un devis</a>
@@ -359,7 +362,7 @@ address a:hover{border-color:#fff}
 
 <footer class="site-footer">
   <div class="wrap footer-in">
-    <p>© <span id="year">2026</span> Ubique Building Technics SRL · TVA BE 0726 407 561</p>
+    <p>© <span id="year">2026</span> Ubique Building Technics SRL · <span class="nb">TVA BE 0726 407 561</span></p>
     <p><a href="#mentions-legales">Mentions légales</a></p>
   </div>
 </footer>
@@ -367,6 +370,29 @@ address a:hover{border-color:#fff}
 
 
 <script>(function () {
+  // Typographie : évite un mot seul sur la dernière ligne et respecte les espaces fines françaises
+  var NB = '\u00A0';
+  var done = new WeakSet();
+  function lastTextNode(el) {
+    var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n, last = null;
+    while ((n = w.nextNode())) { if (n.nodeValue.trim()) last = n; }
+    return last;
+  }
+  document.querySelectorAll('main p, main h1, main h2, main h3, main li, .consent span').forEach(function (el) {
+    var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n;
+    while ((n = w.nextNode())) {
+      n.nodeValue = n.nodeValue.replace(/ ([?!:;»])/g, NB + '$1').replace(/« /g, '«' + NB);
+    }
+    var t = lastTextNode(el);
+    if (t && !done.has(t) && el.tagName !== 'H1') {
+      done.add(t);
+      var v = t.nodeValue.replace(/\s+$/, '');
+      var i = v.lastIndexOf(' ');
+      // lie les deux derniers mots, seulement s'il y en a au moins deux dans ce bloc de texte
+      if (i > 0) t.nodeValue = v.slice(0, i) + NB + v.slice(i + 1) + t.nodeValue.slice(v.length);
+    }
+  });
+
   // Intro : le logo arrive au centre, puis glisse vers sa place dans l'en-tête
   function playIntro() {
     var html = document.documentElement;

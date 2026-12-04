@@ -1,4 +1,27 @@
 (function () {
+  // Typographie : évite un mot seul sur la dernière ligne et respecte les espaces fines françaises
+  var NB = '\u00A0';
+  var done = new WeakSet();
+  function lastTextNode(el) {
+    var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n, last = null;
+    while ((n = w.nextNode())) { if (n.nodeValue.trim()) last = n; }
+    return last;
+  }
+  document.querySelectorAll('main p, main h1, main h2, main h3, main li, .consent span').forEach(function (el) {
+    var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n;
+    while ((n = w.nextNode())) {
+      n.nodeValue = n.nodeValue.replace(/ ([?!:;»])/g, NB + '$1').replace(/« /g, '«' + NB);
+    }
+    var t = lastTextNode(el);
+    if (t && !done.has(t) && el.tagName !== 'H1') {
+      done.add(t);
+      var v = t.nodeValue.replace(/\s+$/, '');
+      var i = v.lastIndexOf(' ');
+      // lie les deux derniers mots, seulement s'il y en a au moins deux dans ce bloc de texte
+      if (i > 0) t.nodeValue = v.slice(0, i) + NB + v.slice(i + 1) + t.nodeValue.slice(v.length);
+    }
+  });
+
   // Intro : le logo arrive au centre, puis glisse vers sa place dans l'en-tête
   function playIntro() {
     var html = document.documentElement;
