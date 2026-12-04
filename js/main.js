@@ -113,12 +113,40 @@
     var offset = head ? head.offsetHeight : 0;
     var y = id === '#top' ? 0 : t.getBoundingClientRect().top + window.pageYOffset - offset + 1;
     var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (window.hideHeaderLock) window.hideHeaderLock(1400);
     // laisse d'abord le menu mobile se refermer, puis défile
     setTimeout(function () {
       try { window.scrollTo({ top: y, behavior: calm ? 'auto' : 'smooth' }); }
       catch (err) { window.scrollTo(0, y); }
     }, 30);
   });
+
+  // En-tête : disparaît quand on descend, revient dès qu'on remonte
+  (function () {
+    var header = document.querySelector('.site-header');
+    if (!header) return;
+    var last = Math.max(0, window.pageYOffset), ticking = false, lockUntil = 0;
+    window.hideHeaderLock = function (ms) { lockUntil = Date.now() + ms; header.classList.remove('is-hidden'); };
+    function update() {
+      ticking = false;
+      var y = Math.max(0, window.pageYOffset);
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      var menuOpen = document.getElementById('nav') && document.getElementById('nav').classList.contains('open');
+      if (y <= 80 || menuOpen || Date.now() < lockUntil || header.contains(document.activeElement)) {
+        header.classList.remove('is-hidden');
+      } else if (y > max) {
+        // rebond en bas de page (iPhone) : on ne change rien
+      } else if (y > last + 6) {
+        header.classList.add('is-hidden');
+      } else if (y < last - 6) {
+        header.classList.remove('is-hidden');
+      } else { return; }
+      last = y;
+    }
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+  })();
 
   // Menu mobile
   var toggle = document.querySelector('.nav-toggle');

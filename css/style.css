@@ -36,7 +36,7 @@ p{margin:0 0 1rem}
 }
 
 /* Header */
-.site-header{
+.site-header{transition:transform .35s ease;will-change:transform;
   position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
   padding:14px var(--pad);background:rgba(255,255,255,.92);backdrop-filter:blur(8px);
   border-bottom:1px solid var(--line);
@@ -187,3 +187,7 @@ address a:hover{border-color:#fff}
   .js .reveal{opacity:1;transform:none}
   .services h3{transition:none}
 }
+
+/* En-tête : se cache en descendant, réapparaît en remontant */
+.site-header.is-hidden{transform:translateY(-100%)}
+@media (prefers-reduced-motion:reduce){.site-header{transition:none}}
