@@ -182,13 +182,12 @@ address a:hover{border-color:#fff}
 }
 
 #mentions-legales{display:none}.legal-view main>*:not(.legal){display:none}.legal-view #mentions-legales{display:block}
-#replay{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:200;background:#1a1a1a;color:#fff;border:0;padding:12px 18px;font:inherit;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
 .site-header{top:env(safe-area-inset-top,0px)}
 </style>
 <script>
     /* Intro : le logo apparaît au centre puis rejoint l'en-tête (une fois par session) */
     (function(){try{var d=document.documentElement;
-      if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.getItem('ubiqueIntro')||location.hash)return;
+      if(matchMedia('(prefers-reduced-motion: reduce)').matches||location.hash)return;
       d.classList.add('intro-on','intro-hold');
       setTimeout(function(){d.classList.remove('intro-on','intro-hold')},8000);}catch(e){}})();
   </script>
@@ -367,7 +366,6 @@ address a:hover{border-color:#fff}
 
 
 
-<button id="replay" type="button" onclick="window.ubiqueIntro()">↻ Rejouer l'intro</button>
 <script>(function () {
   // Intro : le logo arrive au centre, puis glisse vers sa place dans l'en-tête
   function playIntro() {
