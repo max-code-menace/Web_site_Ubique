@@ -152,12 +152,21 @@ address a:hover{border-color:#fff}
   .nav-toggle{display:block}
   .nav{
     position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:flex-start;gap:0;
-    background:#fff;border-bottom:1px solid var(--line);padding:8px var(--pad) 20px;display:none;
+    background:#fff;border-bottom:1px solid var(--line);padding:8px var(--pad) 20px;display:flex;
+    /* fermé : replié dans le coin haut-droit */
+    clip-path:inset(0 0 100% 100%);opacity:0;visibility:hidden;pointer-events:none;
+    transition:clip-path .45s cubic-bezier(.65,0,.2,1),opacity .3s ease,visibility 0s linear .45s;
   }
-  .nav.open{display:flex}
+  /* ouvert : se déploie du coin haut-droit vers le bas et la gauche, en même temps */
+  .nav.open{
+    clip-path:inset(0 0 0 0);opacity:1;visibility:visible;pointer-events:auto;
+    transition:clip-path .45s cubic-bezier(.65,0,.2,1),opacity .3s ease,visibility 0s;
+  }
   .nav a{padding:14px 0;width:100%}
   .nav-cta{border:0;padding:14px 0}
-  .lang{margin:8px 0 0}
+  .lang{margin:8px 0 0;gap:18px;align-items:center}
+  .nav .lang-soon{padding:6px 0}
+  .nav .lang a{width:auto;padding:6px 0}
   .brand img{height:54px}
   .services{grid-template-columns:1fr}
   .row{grid-template-columns:1fr}
@@ -184,6 +193,7 @@ address a:hover{border-color:#fff}
 .intro-logo{position:fixed;max-width:none;opacity:0;transition:opacity .3s ease,transform .85s cubic-bezier(.65,0,.2,1)}
 .intro-overlay.show .intro-logo{opacity:1}
 @media (prefers-reduced-motion:reduce){
+  .nav,.nav.open{transition:none!important}
   .js .reveal{opacity:1;transform:none}
   .services h3{transition:none}
 }
