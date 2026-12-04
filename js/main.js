@@ -1,4 +1,59 @@
 (function () {
+  // Intro : le logo arrive au centre, puis glisse vers sa place dans l'en-tête
+  function playIntro() {
+    var html = document.documentElement;
+    var target = document.querySelector('.brand img');
+    if (!target) { html.classList.remove('intro-on', 'intro-hold'); return; }
+    html.classList.add('intro-on', 'intro-hold');
+    window.scrollTo(0, 0);
+
+    var ov = document.createElement('div');
+    ov.className = 'intro-overlay';
+    ov.setAttribute('aria-hidden', 'true');
+    var lg = document.createElement('img');
+    lg.className = 'intro-logo';
+    lg.alt = '';
+    lg.src = target.src;
+    ov.appendChild(lg);
+    document.body.appendChild(ov);
+
+    var r = target.getBoundingClientRect();
+    var W = Math.min(460, window.innerWidth * 0.78);
+    var s = W / r.width;
+    var dx = (window.innerWidth - W) / 2 - r.left;
+    var dy = (window.innerHeight - r.height * s) / 2 - r.top;
+    lg.style.left = r.left + 'px';
+    lg.style.top = r.top + 'px';
+    lg.style.width = r.width + 'px';
+    lg.style.height = r.height + 'px';
+    lg.style.transformOrigin = '0 0';
+    lg.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(' + s + ')';
+
+    var t0 = Date.now();
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () { ov.classList.add('show'); });
+    });
+
+    function move() {
+      ov.classList.add('go');
+      html.classList.remove('intro-on');
+      lg.style.transform = 'none';
+      setTimeout(function () {
+        html.classList.remove('intro-hold');
+        ov.remove();
+      }, 1350);
+    }
+    function ready() { setTimeout(move, Math.max(0, 1700 - (Date.now() - t0))); }
+    if (document.readyState === 'complete') ready();
+    else window.addEventListener('load', ready);
+  }
+  window.ubiqueIntro = playIntro;
+
+  if (document.documentElement.classList.contains('intro-on')) {
+    try { sessionStorage.setItem('ubiqueIntro', '1'); } catch (e) {}
+    playIntro();
+  }
+
   // Apparition douce au défilement (désactivée si l'utilisateur réduit les animations)
   var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if ('IntersectionObserver' in window && !calm) {

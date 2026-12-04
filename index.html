@@ -5,6 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ubique – Entreprise générale de bâtiment | Brabant wallon & Bruxelles</title>
   <meta name="description" content="Ubique, entreprise générale de bâtiment : construction neuve, rénovation, extension, gros œuvre, finitions et techniques spéciales en Brabant wallon, à Bruxelles et à Namur.">
+  <script>
+    /* Intro : le logo apparaît au centre puis rejoint l'en-tête (une fois par session) */
+    (function(){try{var d=document.documentElement;
+      if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.getItem('ubiqueIntro')||location.hash)return;
+      d.classList.add('intro-on','intro-hold');
+      setTimeout(function(){d.classList.remove('intro-on','intro-hold')},8000);}catch(e){}})();
+  </script>
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

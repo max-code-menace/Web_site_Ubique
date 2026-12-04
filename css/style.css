@@ -157,6 +157,15 @@ address a:hover{border-color:#fff}
 .services li:hover h3,.services li:focus-within h3{background-size:100% 1px}
 .js .reveal{opacity:0;transform:translateY(12px);transition:opacity .7s ease,transform .7s ease}
 .js .reveal.in{opacity:1;transform:none}
+/* Intro du logo */
+.nav,.hero>*{transition:opacity 1s ease .55s}
+.intro-hold{overflow:hidden}
+.intro-hold .brand img{visibility:hidden}
+.intro-on .nav,.intro-on .hero>*{opacity:0}
+.intro-overlay{position:fixed;inset:0;z-index:100;background:#fff;transition:background-color 1s ease .1s}
+.intro-overlay.go{background-color:rgba(255,255,255,0);pointer-events:none}
+.intro-logo{position:fixed;max-width:none;opacity:0;transition:opacity .9s ease,transform 1.25s cubic-bezier(.65,0,.2,1)}
+.intro-overlay.show .intro-logo{opacity:1}
 @media (prefers-reduced-motion:reduce){
   .js .reveal{opacity:1;transform:none}
   .services h3{transition:none}
